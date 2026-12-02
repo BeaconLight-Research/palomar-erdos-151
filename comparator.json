@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos151.erdos_151.variants.cliqueFree_three",
+    "Erdos151.erdos_151.variants.sqrt_bound"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsBigMaximalClique",
+    "SimpleGraph.IsCliqueTransversal",
+    "SimpleGraph.cliqueTransversalNumber",
+    "Erdos151.H"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

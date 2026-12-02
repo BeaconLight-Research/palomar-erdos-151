@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 151: Clique Transversal Bounds"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of two solved clique transversal bounds
+    from Erdős Problem 151: (1) for every triangle-free graph G on n vertices,
+    τ(G) ≤ n - H(n), where H(n) is the largest k guaranteed as an independent set size in
+    every n-vertex triangle-free graph; and (2) for every graph G on n vertices,
+    τ(G) ≤ n - ⌊√n⌋. The triangle-free bound follows by taking the complement of an
+    independent set of size H(n). The general square-root bound splits on whether G has a
+    vertex of degree at least k = ⌊√n⌋ (whose open neighborhood contains no maximal clique,
+    so its complement is a clique transversal of size ≤ n - k) or has maximum degree < k
+    (in which case a maximum independent set I dominates all n vertices, forcing k * k ≤ n ≤
+    |I| * k, hence |I| ≥ k, and its complement is a clique transversal of size ≤ n - k).
+    Both statements match Erdos151.erdos_151.variants.cliqueFree_three and
+    Erdos151.erdos_151.variants.sqrt_bound in google-deepmind/formal-conjectures at pinned
+    commit 339eb89fa3ccad70e71e864ec31b33ec5810345e verbatim.
+  authors:
+    - "Drew Garman (@idirectships)"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman (@idirectships)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "Problems and results in combinatorial analysis and graph theory"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Discrete Mathematics 72 (1988), 81-92"
+    relationship: "formalizes"
+    note: "Introduces the clique transversal question τ(G) ≤ n - H(n) and the baseline bounds."
+    author_endorsement: "n/a"
+  - title: "Covering the cliques of a graph with vertices"
+    authors:
+      - "Paul Erdős"
+      - "Tibor Gallai"
+      - "Zsolt Tuza"
+    type: "article"
+    location: "Discrete Mathematics 108 (1992), 279-289"
+    relationship: "formalizes"
+    note: "Establishes the foundational clique transversal bounds including the triangle-free and square-root bounds."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 151 (Formal Conjectures statements cliqueFree_three and sqrt_bound)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/151"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89fa3ccad70e71e864ec31b33ec5810345e/FormalConjectures/ErdosProblems/151.lean"
+    relationship: "adapts"
+    note: "Pinned to commit 339eb89fa3ccad70e71e864ec31b33ec5810345e. Reproduces cliqueFree_three, sqrt_bound, and supporting definitions verbatim on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Erdos151.erdos_151.variants.cliqueFree_three and
+    Erdos151.erdos_151.variants.sqrt_bound completely with zero sorries, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    The open conjectures erdos_151 and erdos_151.variants.cliqueFree_four are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
+  notes: >-
+    Both theorem signatures and supporting definitions were audited line-by-line against
+    upstream FormalConjectures/ErdosProblems/151.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean at commit
+    339eb89fa3ccad70e71e864ec31b33ec5810345e; all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None. Erdos151.erdos_151.variants.cliqueFree_three,
+    Erdos151.erdos_151.variants.sqrt_bound, Erdos151.H, SimpleGraph.IsBigMaximalClique,
+    SimpleGraph.IsCliqueTransversal, and SimpleGraph.cliqueTransversalNumber are reproduced
+    verbatim from google-deepmind/formal-conjectures at pinned commit
+    339eb89fa3ccad70e71e864ec31b33ec5810345e using only standard Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified exact statement correspondence against FormalConjectures/ErdosProblems/151.lean,
+    confirmed zero warnings/errors under lake --wfail build Erdos151 and
+    lake --wfail build Solution, confirmed exact type equality between Challenge and Solution
+    environments, and verified #print axioms reports only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos151"
+  statements:
+    - source: "Erdős Problem 151 / FormalConjectures 151.lean cliqueFree_three"
+      lean: "Erdos151.erdos_151.variants.cliqueFree_three"
+      module: "Erdos151"
+      status: "proved"
+      note: "Exact match to upstream signature; proved via complement of an H(n)-vertex independent set."
+    - source: "Erdős Problem 151 / FormalConjectures 151.lean sqrt_bound"
+      lean: "Erdos151.erdos_151.variants.sqrt_bound"
+      module: "Erdos151"
+      status: "proved"
+      note: "Exact match to upstream signature; proved via degree-threshold split (open neighborhood complement vs. maximum independent set domination)."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
